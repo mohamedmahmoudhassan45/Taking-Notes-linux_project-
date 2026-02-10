@@ -2,7 +2,8 @@
 
 A simple web-based note-taking application built with Flask and MariaDB, deployed on AWS EC2.
 Users can write, save, and view notes via a web interface.
-
+............................................................................................
+............................................................................................
 🚀 Features
 
 🖊️ Write and save notes
@@ -14,7 +15,7 @@ Users can write, save, and view notes via a web interface.
 🌐 Web interface with HTML & CSS
 
 ☁️ Hosted on AWS EC2
-
+..........................................................................................................................................................................................
 🛠️ Technologies
 
 Python + Flask
@@ -24,14 +25,17 @@ MariaDB
 AWS EC2 (Linux server)
 
 Firewall configuration & nohup for background running
-
+..........................................................................................................................................................................................
 📦 Installation
+
 git clone https://github.com/<your-github-username>/note-app.git
 cd note-app
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
+
+..........................................................................................................................................................................................
 🧪 Running the App
 
 Locally:
@@ -54,7 +58,9 @@ Make sure port 5000 is open:
 sudo firewall-cmd --permanent --add-port=5000/tcp
 sudo firewall-cmd --reload
 
+..........................................................................................................................................................................................
 🔧 Database Schema
+
 CREATE DATABASE notes_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE notes_db;
@@ -65,17 +71,25 @@ CREATE TABLE notes (
   timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+..........................................................................................................................................................................................
 🗂️ Project Structure
+
 note-app/
 ├── app.py
 ├── requirements.txt
 ├── README.md
 ├── db_schema.sql
+├── templates/
+├── static/
 
+..........................................................................................................................................................................................
 🌐 Routes
+
 Method	Route	Description
 GET	/	View form + all notes
 POST	/save	Save new note
+
+..........................................................................................................................................................................................
 🧠 How It Works
 
 User opens the web page.
@@ -88,6 +102,7 @@ Saves the note to MariaDB.
 
 Redirects back to the homepage with updated notes.
 
+..........................................................................................................................................................................................
 ⚠️ Common Issues
 
 Arabic content: Use utf8mb4 in DB to prevent encoding errors.
@@ -96,6 +111,7 @@ Port already in use: Stop any running app before launching a new one.
 
 Flask module missing: Activate virtual environment before running the app.
 
+..........................................................................................................................................................................................
 📈 Future Enhancements
 
 User authentication
@@ -108,7 +124,8 @@ Log user IP addresses
 
 REST API version
 
+..........................................................................................................................................................................................
 👨‍💻 Author
 
-Mohamed Mahmoud
+Mohamed Mahmoud Hassan
 DevOps Engineer
