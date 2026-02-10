@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Note App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>My Notes</h1>
+  <form action="/save" method="POST">
+    <textarea name="content" placeholder="Write your note here..." required></textarea>
+    <button type="submit">Save Note</button>
+  </form>
+  <hr>
+  <h2>Saved Notes</h2>
+  <ul>
+    {% for note in notes %}
+      <li>{{ note.content }} - {{ note.timestamp }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
